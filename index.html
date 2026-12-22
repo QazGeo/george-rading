@@ -1,1014 +1,528 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>George Rading, data, systems, narrative</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>George Rading, Software Engineer and Data Analyst</title>
+<meta name="description" content="I turn scattered spreadsheets and raw data into systems people can act on. Software engineer and data analyst in Nairobi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23262420%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22monospace%22%20font-size%3D%2217%22%20fill%3D%22%23fcf9ef%22%20text-anchor%3D%22middle%22%3E%26gt%3B_%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:url" content="https://george-rading.netlify.app/">
+<meta property="og:title" content="George Rading, Software Engineer and Data Analyst">
+<meta property="og:description" content="I turn scattered spreadsheets and raw data into systems people can act on. Software engineer and data analyst in Nairobi.">
+<meta property="og:image" content="https://george-rading.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Shadows+Into+Light+Two&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e3;
+    --paper-deep: #fcf9ef;
+    --ink: #262420;
+    --ink-soft: #5c5748;
+    --ink-faint: #66604f;
+    --rule: #d9d0b4;
+    --red: #b23b2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, rgba(38,36,32,.06) 1px, transparent 0);
+    background-size: 4px 4px;
+    color: var(--ink); font-family: 'Inter', sans-serif; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden; cursor: default;
+  }
+  h1,h2,h3,.hand { font-family: 'Gochi Hand', cursive; font-weight: 700; letter-spacing: 0.2px; }
+  a { color: inherit; }
+  ::selection { background: var(--red); color: #fff; }
+  .edge { padding-left: clamp(22px,6vw,90px); padding-right: clamp(22px,6vw,90px); }
 
-    html, body {
-      overflow-x: hidden;
-      width: 100%;
-      scroll-behavior: smooth;
-    }
-    body {
-      padding-top: 80px;
-    }
 
-    /* Light mode, pure white background */
-    :root {
-      --bg-body: #ffffff;
-      --bg-surface: #ffffff;
-      --bg-warm-section: #f8f9fa;
-      --text-primary: #1c1c1e;
-      --text-secondary: #4a4a4e;
-      --text-soft: #6e6e73;
-      --border-subtle: #e6e6ea;
-      --accent-deep: #0f6b5c;
-      --accent-bright: #1b8c74;
-      --accent-glow: #2aa989;
-      --accent-light: #e0f0ec;
-      --accent-mist: #f0f8f5;
-      --pill-bg: #e0f0ec;
-      --terminal-bg: #0f0f12;
-      --terminal-header: #2c2c2f;
-      --terminal-text: #e2e2e8;
-    }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 60; width: 0%; }
 
-    body {
-      background: var(--bg-body);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif;
-      line-height: 1.5;
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-    }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(22px,6vw,90px); border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; }
+  nav.scrolled { background: rgba(246,241,227,.9); backdrop-filter: blur(10px); border-bottom-color: var(--rule); }
+  .nav-mark { font-size: 26px; text-decoration: none; }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { font-size: 14.5px; text-decoration: none; color: var(--ink-soft); }
+  .magnetic:hover { color: var(--red); }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
+  .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; }
+  .hero-grid { width: 100%; display: grid; grid-template-columns: 1.05fr .95fr; gap: 50px; align-items: center; }
+  .eyebrow { font-family: 'Gochi Hand', cursive; font-size: 22px; color: var(--ink-soft); margin-bottom: 6px; }
+  .hero-title { font-size: clamp(44px,6vw,76px); line-height: 1.02; margin-bottom: 8px; position: relative; display: inline-block; }
+  .hero-title svg.underline { position: absolute; left: -2%; bottom: -14px; width: 104%; height: 22px; }
+  .hero-sub { font-size: 17px; color: var(--ink-soft); max-width: 46ch; margin: 30px 0 32px; }
+  .hero-ctas { display: flex; gap: 18px; align-items: center; }
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 225px 15px 220px 18px/18px 220px 15px 225px; transition: transform .2s ease; }
+  .btn-primary { background: var(--ink); color: var(--paper-deep); transform: rotate(-0.6deg); }
+  .btn-primary:hover { transform: rotate(-0.6deg) translateY(-2px); }
+  .btn-ghost { border: 1.6px solid var(--ink); transform: rotate(0.5deg); }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+  .cta-circle { position: absolute; inset: -14px -20px; pointer-events: none; z-index: -1; }
 
-    /* ===== NAVIGATION ===== */
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 48px;
-      border-bottom: 1px solid transparent;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
-    }
-    .nav.scrolled {
-      background: rgba(248, 250, 249, 0.85);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .logo {
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: -0.2px;
-      background: linear-gradient(135deg, var(--accent-deep), var(--accent-bright));
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      align-items: center;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-size: 15px;
-      color: var(--text-secondary);
-      transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent-bright);
-      transition: width 0.2s;
-    }
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-    .nav-links a:hover {
-      color: var(--accent-deep);
-    }
+  .scene-frame {
+    position: relative; aspect-ratio: 1/1; border-radius: 6px;
+    background: var(--paper-deep); transform: rotate(-1.1deg);
+    box-shadow: 0 30px 60px -30px rgba(38,36,32,.35), 0 0 0 1px var(--rule);
+  }
+  .tape { position: absolute; top: -14px; left: 40%; width: 110px; height: 30px; background: rgba(178,59,46,.22); transform: rotate(-4deg); border: 1px solid rgba(178,59,46,.3); z-index: 3; }
+  .scene-tag { position: absolute; bottom: 14px; left: 18px; font-family: 'Gochi Hand', cursive; font-size: 18px; color: var(--ink-soft); z-index: 2; font-style: italic; }
+  #sketchSvg { width: 100%; height: 100%; display: block; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .scene-frame { aspect-ratio: 16/12; } }
 
-    /* ===== HERO, WHY ===== */
-    .hero {
-      margin-bottom: 120px;
-    }
-    .greeting {
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--accent-bright);
-      margin-bottom: 20px;
-      letter-spacing: -0.2px;
-    }
-    .hero-title {
-      font-size: 58px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      line-height: 1.08;
-      margin-bottom: 28px;
-      background: linear-gradient(130deg, #1a2a32 0%, var(--accent-deep) 70%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .hero-intro {
-      font-size: 20px;
-      font-weight: 420;
-      color: var(--text-secondary);
-      max-width: 720px;
-      margin-bottom: 36px;
-      line-height: 1.45;
-    }
-    .hero-intro strong {
-      color: var(--accent-deep);
-      font-weight: 550;
-    }
-    .hero-signature {
-      display: inline-block;
-      font-family: monospace;
-      font-size: 14px;
-      background: var(--accent-mist);
-      padding: 6px 14px;
-      border-radius: 40px;
-      color: var(--accent-deep);
-      border: 1px solid var(--accent-light);
-    }
+  .scroll-cue { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-family: 'Gochi Hand', cursive; font-size: 18px; color: var(--ink-faint); }
 
-    /* ===== SECTIONS ===== */
-    section {
-      margin-bottom: 110px;
-    }
-    .section-headline {
-      font-size: 28px;
-      font-weight: 620;
-      letter-spacing: -0.003em;
-      margin-bottom: 44px;
-      color: var(--text-primary);
-      border-left: 4px solid var(--accent-bright);
-      padding-left: 18px;
-    }
+  section { padding: 96px 0; position: relative; }
+  .pencil-rule { height: 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0,7 Q10,1 20,7 T40,7' stroke='%23262420' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: repeat-x; opacity: .45; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px; gap: 20px; flex-wrap: wrap; }
+  .sec-title { font-size: clamp(30px,3.4vw,42px); }
+  .sec-note { font-size: 13.5px; color: var(--ink-faint); font-style: italic; max-width: 30ch; }
 
-    /* ===== PHILOSOPHY, HOW ===== */
-    .deep-dive {
-      font-size: 24px;
-      font-weight: 460;
-      line-height: 1.35;
-      color: var(--text-primary);
-      max-width: 780px;
-      margin-bottom: 32px;
-    }
-    .deep-dive-quote {
-      font-size: 1rem;
-      color: var(--accent-bright);
-      margin-bottom: 24px;
-      font-weight: 500;
-      letter-spacing: -0.2px;
-    }
-    .deep-dive-detail {
-      font-size: 17px;
-      color: var(--text-secondary);
-      max-width: 700px;
-      border-left: 2px solid var(--accent-light);
-      padding-left: 28px;
-    }
-    .deep-dive-detail em {
-      color: var(--accent-deep);
-      font-style: normal;
-      font-weight: 520;
-    }
+  .reveal { opacity: 0; transform: translateY(24px); }
 
-    /* ===== PROJECTS, WHAT ===== */
-    .project {
-      margin-bottom: 88px;
-      transition: transform 0.2s;
-    }
-    .project-title {
-      font-size: 38px;
-      font-weight: 620;
-      letter-spacing: -0.002em;
-      margin-bottom: 10px;
-      color: var(--text-primary);
-    }
-    .project-role {
-      font-size: 14px;
-      color: var(--text-soft);
-      margin-bottom: 36px;
-      font-family: monospace;
-      letter-spacing: 0.3px;
-    }
-    .story-block {
-      border-left: 2px solid var(--accent-light);
-      padding-left: 28px;
-      margin-bottom: 32px;
-      transition: border-color 0.25s;
-    }
-    .project:hover .story-block {
-      border-left-color: var(--accent-bright);
-    }
-    .story-label {
-      font-size: 12px;
-      font-weight: 620;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent-bright);
-      margin-bottom: 10px;
-    }
-    .story-text {
-      font-size: 17px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-    .tech-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .pill {
-      font-size: 13px;
-      font-family: monospace;
-      color: var(--accent-deep);
-      background: var(--pill-bg);
-      padding: 6px 16px;
-      border-radius: 40px;
-      transition: all 0.2s;
-    }
-    .pill:hover {
-      background: var(--accent-bright);
-      color: white;
-      transform: translateY(-1px);
-    }
+  .role-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: start; }
+  .role-split h3 { font-size: 28px; margin-bottom: 2px; }
+  .role-meta { font-size: 13px; color: var(--ink-faint); font-style: italic; margin-bottom: 16px; }
+  .role-split p { font-size: 15.5px; color: var(--ink-soft); max-width: 58ch; }
+  .role-figs { display: flex; flex-direction: column; gap: 22px; }
+  .rf-wrap { position: relative; display: inline-block; width: fit-content; }
+  .rf-wrap svg { position: absolute; inset: -10px -14px; z-index: -1; }
+  .rf-num { font-family: 'Gochi Hand', cursive; font-size: 40px; color: var(--ink); }
+  .rf-label { font-size: 12.5px; color: var(--ink-faint); max-width: 20ch; }
+  @media (max-width: 760px) { .role-split { grid-template-columns: 1fr; } .role-figs { flex-direction: row; flex-wrap: wrap; gap: 34px; } }
 
-    /* ===== TOOLKIT ===== */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 56px;
-    }
-    .skill-area {
-      flex: 1;
-      min-width: 180px;
-    }
-    .skill-area h4 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      color: var(--text-primary);
-    }
-    .skill-area p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
+  .proj-row { display: grid; grid-template-columns: 66px 1fr 230px; gap: 34px; padding: 38px 0; }
+  .proj-idx-wrap { position: relative; width: 48px; height: 48px; }
+  .proj-idx-wrap svg { position: absolute; inset: 0; }
+  .proj-idx { position: relative; font-family: 'Gochi Hand', cursive; font-size: 22px; display: flex; align-items: center; justify-content: center; height: 48px; }
+  .proj-main h3 { font-size: 27px; margin-bottom: 2px; }
+  .proj-tag { font-size: 12.5px; color: var(--red); font-style: italic; margin-bottom: 14px; }
+  .proj-desc { font-size: 15px; color: var(--ink-soft); max-width: 60ch; margin-bottom: 16px; }
+  .proj-main ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .proj-main li { font-size: 14px; color: var(--ink-soft); padding-left: 18px; position: relative; max-width: 60ch; }
+  .proj-main li::before { content: '✓'; position: absolute; left: 0; color: var(--red); font-size: 12px; top: 3px; }
+  .proj-stack { display: flex; flex-direction: column; gap: 9px; padding-top: 4px; }
+  .tag-chip { display: inline-block; width: fit-content; font-size: 12.5px; color: var(--ink-soft); padding: 4px 11px; border: 1.4px solid var(--ink); border-radius: 225px 15px 220px 18px/18px 220px 15px 225px; }
+  .tag-chip:nth-child(even) { transform: rotate(0.8deg); }
+  .tag-chip:nth-child(odd) { transform: rotate(-0.7deg); }
+  @media (max-width: 860px) { .proj-row { grid-template-columns: 44px 1fr; } .proj-stack { grid-column: 2; flex-direction: row; flex-wrap: wrap; } }
 
-    /* ===== BACKGROUND SECTION ===== */
-    .background-section {
-      margin: 0 0 100px;
-      padding: 80px 28px;
-      position: relative;
-      overflow: hidden;
-      background: var(--bg-warm-section);
-    }
-    .bg-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.3;
-      animation: float 22s infinite ease-in-out;
-      pointer-events: none;
-    }
-    .bg-orb-1 {
-      width: 320px;
-      height: 320px;
-      background: var(--accent-bright);
-      top: -120px;
-      right: 5%;
-      animation-delay: 0s;
-    }
-    .bg-orb-2 {
-      width: 240px;
-      height: 240px;
-      background: #cbe8e2;
-      bottom: -80px;
-      left: 10%;
-      animation-delay: -6s;
-      animation-duration: 26s;
-    }
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(20px, -20px) scale(1.05); }
-      66% { transform: translate(-15px, 15px) scale(0.97); }
-    }
-    .edu-item {
-      margin-bottom: 28px;
-    }
-    .edu-year {
-      font-size: 16px;
-      font-weight: 550;
-      color: var(--accent-deep);
-      display: inline-block;
-      width: 120px;
-    }
-    .edu-desc {
-      font-size: 17px;
-      color: var(--text-secondary);
-    }
-    .edu-desc strong {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
+  .tk-row { display: grid; grid-template-columns: 200px 1fr; gap: 26px; padding: 18px 0; }
+  .tk-row h4 { font-family: 'Gochi Hand', cursive; font-size: 22px; color: var(--red); }
+  .tk-row p { font-size: 14.5px; color: var(--ink-soft); }
+  @media (max-width: 700px) { .tk-row { grid-template-columns: 1fr; gap: 4px; } }
 
-    /* ===== CONTACT ===== */
-    .contact {
-      margin-top: 80px;
-      padding-top: 56px;
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-    }
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 44px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-    .contact-links a {
-      text-decoration: none;
-      font-size: 15px;
-      color: var(--accent-deep);
-      font-weight: 500;
-      transition: all 0.2s;
-      border-bottom: 1px dotted transparent;
-    }
-    .contact-links a:hover {
-      color: var(--accent-bright);
-      border-bottom-color: var(--accent-bright);
-    }
-    .footer-note {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
+  .phil-text { font-family: 'Gochi Hand', cursive; font-size: clamp(28px,3.4vw,38px); line-height: 1.4; max-width: 22ch; }
+  .phil-quote { margin-top: 20px; font-size: 15.5px; color: var(--ink-soft); font-style: italic; max-width: 42ch; }
 
-    /* ===== CLI EASTER EGG ===== */
-    .cli-easteregg {
-      position: fixed;
-      bottom: 32px;
-      right: 32px;
-      z-index: 100;
-    }
-    .egg-btn {
-      background: linear-gradient(135deg, var(--accent-deep), var(--accent-bright));
-      color: white;
-      border: none;
-      border-radius: 60px;
-      padding: 12px 28px;
-      font-family: monospace;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(27, 140, 116, 0.3);
-      transition: all 0.25s ease;
-      animation: gentlePulse 3s infinite;
-    }
-    .egg-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 28px rgba(27, 140, 116, 0.45);
-      animation: none;
-    }
-    @keyframes gentlePulse {
-      0% { box-shadow: 0 8px 20px rgba(27, 140, 116, 0.25); }
-      50% { box-shadow: 0 8px 28px rgba(27, 140, 116, 0.5); }
-      100% { box-shadow: 0 8px 20px rgba(27, 140, 116, 0.25); }
-    }
+  .edu-row { display: flex; gap: 22px; padding: 14px 0; align-items: baseline; }
+  .edu-year { font-family: 'Gochi Hand', cursive; font-size: 20px; color: var(--red); width: 130px; flex-shrink: 0; }
+  .edu-desc { font-size: 15px; color: var(--ink-soft); }
+  .edu-desc strong { color: var(--ink); font-weight: 600; }
 
-    /* ===== TERMINAL MODAL ===== */
-    .term-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(10px);
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .term-modal.active {
-      opacity: 1;
-    }
-    .term-window {
-      width: 90%;
-      max-width: 600px;
-      background: var(--terminal-bg);
-      border-radius: 32px;
-      font-family: monospace;
-      box-shadow: 0 40px 60px -20px black;
-      overflow: hidden;
-      transform: scale(0.96);
-      transition: transform 0.25s;
-      border: 1px solid rgba(27, 140, 116, 0.4);
-    }
-    .term-modal.active .term-window {
-      transform: scale(1);
-    }
-    .term-header {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px 24px;
-      background: var(--terminal-header);
-      color: #e5e5ea;
-      font-size: 13px;
-    }
-    .term-body {
-      padding: 24px;
-      height: 320px;
-      overflow-y: auto;
-      background: var(--terminal-bg);
-    }
-    .term-output {
-      color: var(--terminal-text);
-      font-size: 13px;
-      margin-bottom: 14px;
-      white-space: pre-wrap;
-      border-left: 2px solid var(--accent-bright);
-      padding-left: 14px;
-    }
-    .term-input-area {
-      display: flex;
-      gap: 14px;
-      padding: 16px 24px;
-      background: var(--terminal-bg);
-      border-top: 1px solid #2c2c2f;
-    }
-    .term-prompt {
-      color: var(--accent-bright);
-    }
-    .term-input {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-family: monospace;
-      font-size: 13px;
-      flex: 1;
-      outline: none;
-    }
-    .close-term {
-      background: none;
-      border: none;
-      color: #a1a1a6;
-      cursor: pointer;
-      font-size: 20px;
-      transition: color 0.2s;
-    }
-    .close-term:hover {
-      color: white;
-    }
+  .contact-title { font-family: 'Gochi Hand', cursive; font-size: clamp(50px,7vw,88px); margin-bottom: 30px; }
+  .clink { display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-size: clamp(18px,2.2vw,23px); font-weight: 500; padding: 18px 0; transition: color .2s, padding-left .2s; }
+  .clink:hover { color: var(--red); padding-left: 8px; }
+  .clink span.arrow { font-family: 'Gochi Hand', cursive; font-size: 18px; color: var(--ink-faint); }
+  footer { text-align: center; padding: 24px 0 40px; font-family: 'Gochi Hand', cursive; font-size: 16px; color: var(--ink-faint); }
 
-    @media (max-width: 768px) {
-      .hero-title { font-size: 40px; }
-      .project-title { font-size: 28px; }
-      .deep-dive { font-size: 20px; }
-      .section-headline { font-size: 24px; }
-      .bg-orb { display: none; }
-      .container { padding: 0 20px; }
-    }
 
-    /* ===== PHILOSOPHY SECTION ===== */
-    .philosophy-grid {
-      max-width: 720px;
-    }
-    .philosophy-about {
-      font-size: 17px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    .philosophy-process {
-      font-size: 15px;
-      color: var(--text-soft);
-      border-left: 2px solid var(--accent-light);
-      padding-left: 20px;
-      line-height: 1.6;
-      max-width: 420px;
-    }
-    .philosophy-right {
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-      padding-top: 8px;
-    }
-    .philosophy-links {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .phil-link {
-      font-size: 15px;
-      color: var(--accent-deep);
-      text-decoration: none;
-      font-weight: 500;
-      border-bottom: 1px dotted transparent;
-      transition: all 0.2s;
-      width: fit-content;
-    }
-    .phil-link:hover {
-      color: var(--accent-bright);
-      border-bottom-color: var(--accent-bright);
-    }
-    @media (max-width: 768px) {
-      .philosophy-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-    }
-
-    .contact-icon-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--accent-deep);
-      font-size: 15px;
-      font-weight: 500;
-      transition: all 0.2s;
-      border-bottom: 1px dotted transparent;
-      width: fit-content;
-      margin: 0 auto;
-    }
-    .contact-icon-link svg {
-      stroke: var(--accent-deep);
-      transition: stroke 0.2s;
-      flex-shrink: 0;
-    }
-    .contact-icon-link:hover {
-      color: var(--accent-bright);
-      border-bottom-color: var(--accent-bright);
-    }
-    .contact-icon-link:hover svg {
-      stroke: var(--accent-bright);
-    }
-
-    /* ===== CLOSING SIGNATURE ===== */
-    .closing-name {
-      font-size: 32px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      background: linear-gradient(130deg, #1a2a32 0%, var(--accent-deep) 70%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      margin-bottom: 10px;
-    }
-    .closing-line {
-      font-size: 16px;
-      color: var(--text-soft);
-      margin-bottom: 44px;
-    }
-
-    /* ===== HAMBURGER MENU ===== */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      z-index: 101;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--accent-deep);
-      border-radius: 2px;
-      transition: all 0.25s ease;
-      transform-origin: center;
-    }
-    .hamburger.open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    .hamburger.open span:nth-child(2) {
-      opacity: 0;
-    }
-    .hamburger.open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-    @media (max-width: 768px) {
-      .nav {
-        padding: 18px 24px;
-        flex-wrap: wrap;
-      }
-      .hamburger {
-        display: flex;
-      }
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        gap: 0;
-        padding: 12px 0 8px;
-        border-top: 1px solid var(--border-subtle);
-        margin-top: 12px;
-      }
-      .nav-links.open {
-        display: flex;
-      }
-      .nav-links a {
-        padding: 12px 0;
-        font-size: 16px;
-        border-bottom: 1px solid var(--border-subtle);
-      }
-      .nav-links a:last-child {
-        border-bottom: none;
-      }
-      .nav-links a::after {
-        display: none;
-      }
-    }
-  </style>
+  body{background-image:linear-gradient(rgba(47,80,110,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,80,110,.07) 1px,transparent 1px);background-size:26px 26px}
+  h1,h2,h3,.hand,.phil-text,.contact-title{font-family:'Shadows Into Light Two',cursive;font-weight:400}
+  .hero-title{font-size:clamp(40px,5.4vw,70px);line-height:1.15}
+  .tag-chip,.sec-note,.proj-tag,.role-meta,.eyebrow,.scene-tag,.sec-title::before{font-family:'JetBrains Mono',monospace;font-style:normal}
+  .eyebrow{font-size:13px}.scene-tag{font-size:11.5px}.tag-chip{font-size:11.5px}
+  .sec-title::before{display:block;font-size:13px;color:var(--red);margin-bottom:8px}
+  #experience .sec-title::before{content:'$ whoami'}
+  #projects .sec-title::before{content:'$ ls ./projects'}
+  #toolkit .sec-title::before{content:'$ cat stack.yml'}
+  #education .sec-title::before{content:'$ git log --education'}
+  #cam{width:100%;height:100%;display:block;object-fit:contain}
+  .term{margin-top:44px;max-width:640px;border:1.6px solid var(--ink);border-radius:14px 6px 16px 5px/6px 15px 5px 14px;background:var(--paper-deep);box-shadow:5px 6px 0 rgba(38,36,32,.12);font:13px/1.7 'JetBrains Mono',monospace}
+  .term-bar{padding:8px 16px;border-bottom:1.4px solid var(--ink)}
+  #out{padding:12px 16px;height:170px;overflow-y:auto;white-space:pre-wrap}
+  .term label{display:flex;gap:10px;padding:8px 16px;border-top:1.4px dashed var(--ink-faint)}
+  #cmd{flex:1;min-width:0;border:0;background:none;font:inherit;color:inherit;outline-offset:3px}
+  .rf-wrap{display:grid;place-items:center;width:78px;height:60px}
+  .rf-wrap svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .rf-num{line-height:1;position:relative}
+  .proj-idx-wrap svg{width:100%;height:100%}
+  .cta-circle{inset:auto;left:-14px;top:-10px;width:calc(100% + 28px);height:calc(100% + 20px)}
+  .term-btn{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;padding:11px 18px;font:500 13px 'JetBrains Mono',monospace;background:var(--ink);color:var(--paper-deep);border:0;cursor:pointer;border-radius:225px 15px 220px 18px/18px 220px 15px 225px}
+  .term{position:fixed;right:20px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:70;width:min(440px,calc(100vw - 40px));margin:0}
+  .term[hidden]{display:none}
+  .term-bar{display:flex;justify-content:space-between}
+  #termClose{border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+  .phil-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+  .phil-text{max-width:26ch}
+  .phil-steps{list-style:none;counter-reset:s}
+  .phil-steps li{counter-increment:s;padding:22px 0 22px 60px;position:relative;border-bottom:1.6px dashed var(--ink-faint)}
+  .phil-steps li::before{content:'0' counter(s);position:absolute;left:0;top:24px;font:500 14px 'JetBrains Mono',monospace;color:var(--red)}
+  .phil-steps b{display:block;font:400 30px 'Shadows Into Light Two',cursive}
+  .phil-steps span{font-size:14.5px;color:var(--ink-soft)}
+  @media (max-width:820px){.phil-grid{grid-template-columns:1fr}}
+  .role-split{grid-template-columns:1fr 1fr}
+  .role-figs{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px}
+  .rf-label{margin-top:8px;font-size:14px;color:var(--ink-soft)}
+  .proj-stack{gap:14px}
+  .proj-stack small{display:block;margin-bottom:5px;font-size:12.5px;font-weight:600;color:var(--ink)}
+  @media (max-width:760px){.role-split{grid-template-columns:1fr}}
+  .hero-ctas{flex-wrap:wrap}
+  .burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+  .burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  @media (max-width:760px){
+    .burger{display:flex}
+    nav{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+    nav.open{background:var(--paper);border-bottom-color:var(--rule)}
+    .nav-links{display:none;width:100%;flex-direction:column;gap:0}
+    nav.open .nav-links{display:flex}
+    .nav-links a{padding:12px 0;border-top:1px solid var(--rule)}
+    section{padding:64px 0}
+    .hero{padding-top:90px;padding-bottom:70px}
+    .hero-grid>*,.proj-row>*{min-width:0}
+    .scene-frame{aspect-ratio:1/1}
+    .clink{flex-wrap:wrap;gap:2px 12px;overflow-wrap:anywhere;font-size:16px}
+    .tk-row,.edu-row{display:block}
+    .scroll-cue{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+  .svc{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,4vw,56px)}
+  .svc li{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink);padding-top:20px}
+  .svc h3{font-size:27px;line-height:1.25}
+  .svc p{font-size:15px;color:var(--ink-soft)}
+  .svc small{margin-top:auto;font-size:13px;color:var(--red)}
+  .contact-title{font-size:clamp(28px,3.4vw,44px);line-height:1.2}
+  .contact-sub{margin:-12px 0 30px;color:var(--ink-soft);max-width:52ch}
+  @media (max-width:820px){.svc{grid-template-columns:1fr}}
+</style>
 </head>
-<body id="top">
+<body>
 
-<div class="container">
-  <div class="nav">
-    <a href="#top" class="logo">George Rading</a>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="nav-links" id="navLinks">
-      <a href="#work" class="nav-link">Work</a>
-      <a href="#philosophy" class="nav-link">Philosophy</a>
-      <a href="#contact" class="nav-link">Contact</a>
+<div id="progress"></div>
+
+<nav id="nav">
+  <a href="#top" class="nav-mark magnetic hand">George Rading</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="menu">
+    <a href="#services" class="magnetic">Services</a>
+    <a href="#experience" class="magnetic">Experience</a>
+    <a href="#projects" class="magnetic">Projects</a>
+    <a href="#toolkit" class="magnetic">Toolkit</a>
+    <a href="#contact" class="magnetic">Contact</a>
+  </div>
+</nav>
+
+<div id="top" class="hero edge">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">George M. Rading, based in Nairobi, Kenya</div>
+      <h1 class="hero-title">Software engineer.<br>Data analyst.
+        <svg class="underline" viewBox="0 0 400 22" preserveAspectRatio="none"><path d="M4,12 Q100,2 200,12 T396,10" stroke="#b23b2e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </h1>
+      <p class="hero-sub">I build the systems that turn scattered spreadsheets and raw data into decisions people can actually act on: backend architecture, data pipelines, and the infrastructure underneath them.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary magnetic">See the work
+          <svg class="cta-circle" preserveAspectRatio="none" viewBox="0 0 160 70"><path d="M14,35 Q20,8 80,6 Q142,5 148,35 Q142,65 80,64 Q18,63 14,35" stroke="#b23b2e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/></svg>
+        </a>
+        <a href="mailto:gmr.rading@gmail.com" class="btn btn-ghost magnetic">Get in touch</a>
+        <a href="George-M-Rading-CV.pdf" download class="btn btn-ghost magnetic">Download CV</a>
+      </div>
+    </div>
+    <div class="scene-frame">
+      <div class="tape"></div>
+      <canvas id="cam" role="img" aria-label="Sketch of a room with a desk, chair and laptop with code being typed, beside a window and picture frames"></canvas>
+      <div class="scene-tag">$ vim malawi_time_series.py</div>
     </div>
   </div>
-
-  <!-- WHY: Hero, purpose and belief -->
-  <div class="hero">
-    <div class="greeting">I'm George</div>
-    <div class="hero-title">I build systems that turn raw data into clear decisions.</div>
-    <div class="hero-intro">
-      Data means nothing until someone acts on it. A farmer choosing what to plant. A dispatcher routing the right truck. A manager finally seeing the pattern.<br><br>
-      <strong>I build the systems that get them there.</strong>
-    </div>
-    <div class="hero-signature">software engineer, full stack & backend · data science foundation</div>
-  </div>
-
-  <!-- Toolkit -->
-  <section id="toolkit" style="margin-bottom: 110px;">
-    <div class="section-headline">My toolkit</div>
-    <div class="skills-grid">
-      <div class="skill-area">
-        <h4>Backend</h4>
-        <p>FastAPI, Flask · PostgreSQL, SQLAlchemy · REST APIs · JWT & session auth, RBAC</p>
-      </div>
-      <div class="skill-area">
-        <h4>Frontend</h4>
-        <p>React + TypeScript · Tailwind CSS</p>
-      </div>
-      <div class="skill-area">
-        <h4>Data & Analytics</h4>
-        <p>Python, R, SQL · Pandas, NumPy · Power BI, Seaborn · SARIMAX</p>
-      </div>
-      <div class="skill-area">
-        <h4>Infrastructure</h4>
-        <p>Docker · Caddy · Redis · MinIO, HashiCorp Vault · Prometheus, Grafana, Loki · systemd, Git</p>
-      </div>
-      <div class="skill-area">
-        <h4>Data Protection</h4>
-        <p>GDPR/FADP compliance · DPIA, ROPA · breach response documentation · encryption at rest & in transit</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT: Projects, tangible outcomes -->
-  <section id="work">
-    <div class="section-headline">What I've built</div>
-
-    <div class="project">
-      <div class="project-title">IUCN Procurement Management System</div>
-      <div class="project-role">Solo Developer · IUCN ESARO · 2026 - Present</div>
-      <div class="story-block">
-        <div class="story-label">The friction</div>
-        <div class="story-text">The office ran procurement across dozens of Excel files, shared between regions by email. One missed update or a broken shared file could throw off the whole plan.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The system</div>
-        <div class="story-text">A single platform covering the full procurement process end to end: a shared vendor database, an embedded analytics layer that calculates spend by category and by country, lead times, and budget variance from raw entries and renders them as interactive charts and exportable reports, and a field-level audit log that diffs every change and distinguishes human edits from automated ones. Role-based permissions are modeled on the office's actual approval chain and reused consistently, so every report and record respects the same access rules. Staff can still work in Excel when needed and re-upload their plans, with the system updating automatically.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The compliance layer</div>
-        <div class="story-text">Because the system handles personal data, the project incorporated data protection requirements from the start: encryption at rest, a process for erasing personal data on request, and automated anomaly detection, unusual login patterns and access or export spikes, feeding into a breach severity and response workflow, alongside working drafts of the DPIA, ROPA, privacy notice, and breach response runbook. A gap in the security monitoring itself, the thing meant to catch incidents wasn't being watched, was identified and flagged as the top priority fix.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The outcome</div>
-        <div class="story-text">Took the system from nothing to a working Version 1, demoed it to the supervising team and future users, and used their feedback to guide what got built next. The system is now live in production hosting.</div>
-      </div>
-      <div class="tech-pills">
-        <span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">FastAPI</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">MinIO</span><span class="pill">Vault</span><span class="pill">Caddy</span><span class="pill">Prometheus/Grafana/Loki</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-title">Malawi Forecasts</div>
-      <div class="project-role">Lead Developer & Data Engineer · 2025</div>
-      <div class="story-block">
-        <div class="story-label">The friction</div>
-        <div class="story-text">Farmers in rural Malawi were guessing planting seasons. Climate data existed, but only as fragmented files, no one could turn them into a "plant this now" recommendation.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The system</div>
-        <div class="story-text">SARIMAX models independently forecast rainfall, vegetation health, and land surface temperature five years forward per region, validated with walk-forward time series testing rather than a single train/test split. A crop suitability model, grounded in FAO agronomic threshold data, scores six staple crops against those forecasts and produces a ranked, plain-language recommendation per region.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The outcome</div>
-        <div class="story-text">Delivered as offline dashboards, downloadable PDF reports, and CSV exports, built to work in low-connectivity field settings.</div>
-      </div>
-      <div class="tech-pills">
-        <span class="pill">Python</span><span class="pill">SARIMAX</span><span class="pill">Pandas</span><span class="pill">Flask</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-title">WellsFlow</div>
-      <div class="project-role">Lead Architect & Full Stack · 2025</div>
-      <div class="story-block">
-        <div class="story-label">The friction</div>
-        <div class="story-text">Energy logistics was a web of spreadsheets and WhatsApp messages. Orders vanished, inventory counts disagreed, fleet dispatchers worked blind, delays became the norm.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The system</div>
-        <div class="story-text">A unified platform connecting customer orders, inventory, and fleet operations. Normalized database, role‑based access + OTP auth, and a task‑focused UI for each user type.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The outcome</div>
-        <div class="story-text">End‑to‑end visibility from payment to delivery. One system replaced three spreadsheets and a WhatsApp chain.</div>
-      </div>
-      <div class="tech-pills">
-        <span class="pill">Flask</span><span class="pill">HTML</span><span class="pill">PostgreSQL</span><span class="pill">Tailwind</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-title">AdventureWorks Analytics</div>
-      <div class="project-role">BI Developer · 2025</div>
-      <div class="story-block">
-        <div class="story-label">The friction</div>
-        <div class="story-text">A sales team sat on years of transactional data but couldn't answer basic questions: top products, regional gaps, revenue trends. Every question required an analyst to write SQL.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The system</div>
-        <div class="story-text">A star schema in Power BI, four interactive dashboards with forecasting measures, and row‑level security, each manager sees only their own data, no SQL required.</div>
-      </div>
-      <div class="story-block">
-        <div class="story-label">The outcome</div>
-        <div class="story-text">Managers now explore sales drivers independently. A clean data model was 80% of the value; RLS made it enterprise‑ready.</div>
-      </div>
-      <div class="tech-pills">
-        <span class="pill">Power BI</span>
-      </div>
-    </div>
-  </section>
+  <div class="scroll-cue">keep scrolling ↓</div>
 </div>
 
+<div class="pencil-rule edge"></div>
+<section id="services" class="edge">
+  <div class="sec-head reveal"><h2 class="sec-title">What I can do for you</h2></div>
+  <ul class="svc reveal"><li><h3>Software engineering</h3><p>Web applications built end to end: database, API, interface and deployment.</p><small>Done before: procurement and flight booking platforms at IUCN.</small></li><li><h3>Data analysis</h3><p>Clean, structure and examine your data to answer questions about spend, performance and delays.</p><small>Done before: spend, savings, budget variance and lead time metrics at IUCN.</small></li><li><h3>Data science</h3><p>Forecasting models built on historical data and tested against periods they have not seen.</p><small>Done before: rainfall, vegetation and temperature forecasts for Malawi.</small></li><li><h3>Data visualization</h3><p>Dashboards and reports that people can read and explore without writing queries.</p><small>Done before: Power BI sales dashboards for AdventureWorks and offline dashboards for Malawi.</small></li></ul>
+</section>
 
-<!-- Philosophy section with two-column layout -->
-<section id="philosophy" style="margin-bottom: 80px;">
-  <div class="container">
-    <div class="section-headline">Philosophy</div>
-    <div class="philosophy-grid">
-      <!-- Left: About -->
-      <div class="philosophy-left">
-        <p class="philosophy-about">
-          Every system starts as a blank file. That moment, before anything exists, is where the work begins. I build, then I try to break it: stress‑test edge cases, push past failure points, see what holds. When it ships, it’s done right.
-        </p>
-        <p class="philosophy-about" style="margin-top: 16px; font-style: italic; color: var(--accent-deep);">
-          Data without context is noise. Systems without purpose are just infrastructure.
-        </p>
-      </div>
-
+<div class="pencil-rule edge"></div>
+<section id="experience" class="edge">
+  <div class="sec-head reveal">
+    <h2 class="sec-title">Currently at IUCN</h2>
+    <div class="sec-note">Eastern &amp; Southern Africa Regional Office</div>
+  </div>
+  <div class="role-split reveal">
+    <div>
+      <h3>Software Engineer</h3>
+      <div class="role-meta">July 2026 to present</div>
+      <p>Solo-designed and deployed two production systems that replaced fragmented Excel-and-email workflows across the regional office: a procurement platform and a flight-booking platform. Both live, in active use, maintained end to end, covering architecture, backend, frontend, deployment, and the compliance paperwork that comes with handling organisational data.</p>
     </div>
+    <div class="role-figs"><div><div class="rf-wrap"><svg viewBox="0 0 90 60"><ellipse cx="45" cy="30" rx="42" ry="27" stroke="#b23b2e" stroke-width="2" fill="none"/></svg><div class="rf-num">2</div></div><div class="rf-label">production systems, built solo</div></div><div><div class="rf-wrap"><svg viewBox="0 0 90 60"><ellipse cx="45" cy="30" rx="42" ry="27" stroke="#b23b2e" stroke-width="2" fill="none"/></svg><div class="rf-num">13</div></div><div class="rf-label">container services in the procurement stack</div></div><div><div class="rf-wrap"><svg viewBox="0 0 90 60"><ellipse cx="45" cy="30" rx="42" ry="27" stroke="#b23b2e" stroke-width="2" fill="none"/></svg><div class="rf-num">5</div></div><div class="rf-label">embedded report types with PDF export</div></div><div><div class="rf-wrap"><svg viewBox="0 0 90 60"><ellipse cx="45" cy="30" rx="42" ry="27" stroke="#b23b2e" stroke-width="2" fill="none"/></svg><div class="rf-num">14</div></div><div class="rf-label">days notice required by the booking rule, emergencies excepted</div></div></div>
+  </div>
+  <div style="margin-top:36px">
+  <div class="proj-row reveal">
+    <div class="proj-idx-wrap"><svg viewBox="0 0 48 48"><path d="M24,4 C36,4 44,13 44,24 C44,36 35,44 24,44 C12,44 4,35 4,24 C4,12 13,4 24,4" stroke="#262420" stroke-width="1.6" fill="none"/></svg><div class="proj-idx">01</div></div>
+    <div class="proj-main">
+      <h3>Procurement Management System</h3>
+      <div class="proj-tag">Solo developer</div>
+      <p class="proj-desc">A regional procurement platform built from scratch, replacing a multi-region Excel and email workflow with one centralised system for plans, requests, approvals, vendors, and assignments.</p>
+      <ul>
+        <li>Embedded analytics layer with five report types (country spend, category spend, lead time, budget variance, pipeline activity), exported straight to PDF.</li>
+        <li>Field-level audit logging with before/after snapshots, distinguishing user actions from automated ones.</li>
+        <li>Anomaly detection on login, access, and export activity feeding a severity-based response workflow.</li>
+        <li>Built toward GDPR/FADP requirements: DPIA, ROPA, breach-response documentation.</li>
+      </ul>
+    </div>
+    <div class="proj-stack"><div><small>User interface</small><span class="tag-chip">React · TypeScript</span></div><div><small>Server logic</small><span class="tag-chip">FastAPI</span></div><div><small>Data storage</small><span class="tag-chip">PostgreSQL</span></div><div><small>Hosting and security</small><span class="tag-chip">Docker, Caddy, Redis, MinIO, Vault</span></div></div>
+  </div>
+
+  <div class="proj-row reveal">
+    <div class="proj-idx-wrap"><svg viewBox="0 0 48 48"><path d="M24,4 C36,4 44,13 44,24 C44,36 35,44 24,44 C12,44 4,35 4,24 C4,12 13,4 24,4" stroke="#262420" stroke-width="1.6" fill="none"/></svg><div class="proj-idx">02</div></div>
+    <div class="proj-main">
+      <h3>Flight Booking System</h3>
+      <div class="proj-tag">Solo developer</div>
+      <p class="proj-desc">A centralised booking-approval application replacing Excel records and files circulated by email between staff and finance.</p>
+      <ul>
+        <li>Full booking workflow: submission, resubmission, finance approval or denial, completion tracking, and history.</li>
+        <li>14-day advance-booking rule with emergency exceptions, cutting reliance on last-minute bookings.</li>
+        <li>Email notifications at every stage, so requesters always know where a booking stands.</li>
+      </ul>
+    </div>
+    <div class="proj-stack"><div><small>Server logic</small><span class="tag-chip">FastAPI</span></div><div><small>Database access</small><span class="tag-chip">SQLAlchemy</span></div><div><small>Data storage</small><span class="tag-chip">PostgreSQL</span></div><div><small>User interface</small><span class="tag-chip">React · TypeScript</span></div></div>
+  </div>
   </div>
 </section>
 
-<!-- Background / Education -->
-<div class="background-section">
-  <div class="bg-orb bg-orb-1"></div>
-  <div class="bg-orb bg-orb-2"></div>
-  <div class="container">
-    <div class="section-headline">Background</div>
-    <div class="edu-item">
-      <span class="edu-year">2026 - Present</span>
-      <span class="edu-desc"><strong>Full Stack Developer (IT Intern)</strong>, IUCN Eastern & Southern Africa Regional Office</span>
-    </div>
-    <div class="edu-item">
-      <span class="edu-year">2023 - 2026</span>
-      <span class="edu-desc"><strong>BSc in Data Science and Analytics</strong>, United States International University - Africa</span>
-    </div>
-    <div class="edu-item">
-      <span class="edu-year">Certificate</span>
-      <span class="edu-desc"><strong>Software Development</strong>, Modcom Institute of Technology</span>
-    </div>
+<div class="pencil-rule edge"></div>
+<section id="projects" class="edge">
+  <div class="sec-head reveal">
+    <h2 class="sec-title">Selected work</h2>
+    <div class="sec-note">From crop forecasts to sales analytics</div>
   </div>
-</div>
 
-<div class="container">
-  <div id="contact" class="contact">
-    <div class="contact-closing">
-      <div class="closing-name">George M. Rading</div>
-      <p class="closing-line">When the work resonates, I'd like to hear from you.</p>
+  <div class="proj-row reveal">
+    <div class="proj-idx-wrap"><svg viewBox="0 0 48 48"><path d="M24,4 C36,4 44,13 44,24 C44,36 35,44 24,44 C12,44 4,35 4,24 C4,12 13,4 24,4" stroke="#262420" stroke-width="1.6" fill="none"/></svg><div class="proj-idx">01</div></div>
+    <div class="proj-main">
+      <h3>Malawi Forecasts</h3>
+      <div class="proj-tag">Lead developer &amp; data engineer</div>
+      <p class="proj-desc">Five-year forecasts for rainfall, vegetation health, and land-surface temperature across Malawi's regions, supporting planting-season decisions in low-connectivity settings.</p>
+      <ul>
+        <li>Forecast data paired with FAO agronomic thresholds to flag drought risk and guide crop selection.</li>
+        <li>Walk-forward time-series validation rather than a single train/test split.</li>
+      </ul>
     </div>
-    <div class="contact-links">
-      <a href="mailto:gmr.rading@gmail.com" class="contact-icon-link" title="Email">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        <span>gmr.rading@gmail.com</span>
-      </a>
-      <a href="https://github.com/QazGeo" target="_blank" class="contact-icon-link" title="GitHub">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-        <span>github.com/QazGeo</span>
-      </a>
-      <a href="https://www.linkedin.com/in/george-rading-ab0a93380/" target="_blank" class="contact-icon-link" title="LinkedIn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-        <span>linkedin.com/in/george-rading</span>
-      </a>
-    </div>
+    <div class="proj-stack"><div><small>Core language</small><span class="tag-chip">Python</span></div><div><small>Time forecasting</small><span class="tag-chip">SARIMAX</span></div><div><small>Data and web</small><span class="tag-chip">Pandas, Flask</span></div></div>
   </div>
-</div>
 
-<!-- CLI easter egg -->
-<div class="cli-easteregg">
-  <button class="egg-btn" id="openTerminalBtn">> run george</button>
-</div>
-
-<div id="cliModal" class="term-modal">
-  <div class="term-window">
-    <div class="term-header">
-      <span>george@console:~</span>
-      <button class="close-term" id="closeTerminalBtn">✕</button>
+  <div class="proj-row reveal">
+    <div class="proj-idx-wrap"><svg viewBox="0 0 48 48"><path d="M24,4 C36,4 44,13 44,24 C44,36 35,44 24,44 C12,44 4,35 4,24 C4,12 13,4 24,4" stroke="#262420" stroke-width="1.6" fill="none"/></svg><div class="proj-idx">02</div></div>
+    <div class="proj-main">
+      <h3>WellsFlow</h3>
+      <div class="proj-tag">Lead architect &amp; developer</div>
+      <p class="proj-desc">A unified platform for energy logistics, covering customer orders, inventory, and fleet operations, with end to end visibility from payment to delivery.</p>
+      <ul>
+        <li>Structured operational database keeping order, inventory and logistics records consistent.</li>
+        <li>Role-based access with OTP authentication for operational functions.</li>
+      </ul>
     </div>
-    <div class="term-body" id="termBody">
-      <div class="term-output" id="bootLine1"></div>
-      <div class="term-output" id="bootLine2"></div>
-      <div class="term-output" id="bootLine3"></div>
-    </div>
-    <div class="term-input-area">
-      <span class="term-prompt">$></span>
-      <input type="text" id="termInput" class="term-input" autocomplete="off">
-    </div>
+    <div class="proj-stack"><div><small>Web server</small><span class="tag-chip">Flask</span></div><div><small>Data storage</small><span class="tag-chip">PostgreSQL</span></div><div><small>Visual styling</small><span class="tag-chip">Tailwind</span></div></div>
   </div>
-</div>
 
+  <div class="proj-row reveal">
+    <div class="proj-idx-wrap"><svg viewBox="0 0 48 48"><path d="M24,4 C36,4 44,13 44,24 C44,36 35,44 24,44 C12,44 4,35 4,24 C4,12 13,4 24,4" stroke="#262420" stroke-width="1.6" fill="none"/></svg><div class="proj-idx">03</div></div>
+    <div class="proj-main">
+      <h3>AdventureWorks Sales Analytics</h3>
+      <div class="proj-tag">Business intelligence</div>
+      <p class="proj-desc">Raw transactional data turned into a star-schema reporting model, so managers can explore sales drivers without writing SQL.</p>
+      <ul>
+        <li>Four interactive Power BI dashboards covering product performance, regional sales, revenue drivers.</li>
+        <li>Forecasting measures and row-level security, so each manager sees only their own region.</li>
+      </ul>
+    </div>
+    <div class="proj-stack"><div><small>Interactive dashboards</small><span class="tag-chip">Power BI</span></div></div>
+  </div>
+</section>
+
+<div class="pencil-rule edge"></div>
+<section id="toolkit" class="edge">
+  <div class="sec-head reveal"><h2 class="sec-title">What I build with</h2></div>
+  <div class="reveal">
+    <div class="tk-row"><h4>Backend and data</h4><p>Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, REST APIs, Pandas, SARIMAX, ETL</p></div>
+    <div class="tk-row"><h4>Frontend</h4><p>React with TypeScript, HTML, Tailwind CSS, Bootstrap</p></div>
+    <div class="tk-row"><h4>Infrastructure</h4><p>Docker, Linux, Caddy, Redis, MinIO, HashiCorp Vault, Prometheus, Grafana, Loki, Git</p></div>
+  </div>
+</section>
+
+<div class="pencil-rule edge"></div>
+<section id="philosophy" class="edge">
+  <div class="phil-grid"><div>
+  <p class="phil-text reveal">Every system starts as a blank file. I build, then I try to break it, pushing past where it should fail to see what actually holds.</p>
+  <p class="phil-quote reveal">Data without context is noise. Systems without purpose are just infrastructure.</p>
+  </div><ol class="phil-steps reveal"><li><b>You show me</b><span>Walk me through the process and the files behind it.</span></li><li><b>I build and test</b><span>I shape it around your team, then stress it until the cracks show.</span></li><li><b>You start using it</b><span>We release it once it holds and agree who maintains it.</span></li></ol></div>
+</section>
+
+<div class="pencil-rule edge"></div>
+<section id="education" class="edge">
+  <div class="sec-head reveal"><h2 class="sec-title">Education</h2></div>
+  <div class="reveal">
+    <div class="edu-row"><div class="edu-year">2023 to 2026</div><div class="edu-desc"><strong>BSc, Data Science and Analytics</strong>, United States International University, Africa</div></div>
+    <div class="edu-row"><div class="edu-year">2022</div><div class="edu-desc"><strong>Software Development Certificate</strong>, Modcom Institute of Technology</div></div>
+  </div>
+</section>
+
+<div class="pencil-rule edge"></div>
+<section id="contact" class="edge">
+  <h2 class="contact-title reveal">What process is slowing you down?</h2>
+  <p class="contact-sub reveal">Send me a few lines about it, including what you use today and where it gets stuck.</p>
+  <div class="reveal">
+    <a href="mailto:gmr.rading@gmail.com" class="clink magnetic"><span>gmr.rading@gmail.com</span><span class="arrow">write to me</span></a>
+    <a href="https://github.com/QazGeo" target="_blank" class="clink magnetic"><span>github.com/QazGeo</span><span class="arrow">the code</span></a>
+    <a href="https://www.linkedin.com/in/george-rading-ab0a93380/" target="_blank" class="clink magnetic"><span>linkedin.com/in/george-rading</span><span class="arrow">connect</span></a>
+  </div>
+</section>
+
+<div class="term" id="term" role="dialog" aria-label="Terminal" hidden><div class="term-bar"><span>george@nairobi:~</span><button id="termClose" aria-label="Close terminal">✕</button></div><div id="out">type help, then press enter</div><label><span>$</span><input id="cmd" aria-label="Terminal command" autocomplete="off" spellcheck="false"></label></div>
+<button class="term-btn" id="termBtn" aria-controls="term" aria-expanded="false">&gt;_ terminal</button>
+<footer>George M. Rading, sketched in Nairobi, Kenya</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-  // Typing engine, faster overall (reduced delays)
-  async function typeToTerminal(text, container, isError = false) {
-    const line = document.createElement('div');
-    line.className = 'term-output';
-    if (isError) line.style.color = '#ff9f9f';
-    container.appendChild(line);
-    const len = text.length;
-    let delay = len > 300 ? 6 : len > 150 ? 9 : len > 60 ? 13 : 18;
-    for (let i = 0; i < len; i++) {
-      line.textContent += text[i];
-      await new Promise(r => setTimeout(r, delay));
-    }
-    container.scrollTop = container.scrollHeight;
-  }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10));
 
-  function addStatic(msg, container, isErr = false) {
-    const d = document.createElement('div');
-    d.className = 'term-output';
-    d.style.color = isErr ? '#ff9f9f' : '#e5e5ea';
-    d.innerHTML = msg;
-    container.appendChild(d);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  // Navbar scroll effect
-  const nav = document.querySelector('.nav');
+  const progress = document.getElementById('progress');
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
+    const h = document.documentElement;
+    progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
   });
 
-  const modal = document.getElementById('cliModal');
-  const openBtn = document.getElementById('openTerminalBtn');
-  const closeBtn = document.getElementById('closeTerminalBtn');
-  const termOut = document.getElementById('termBody');
-  const termInp = document.getElementById('termInput');
-  let busy = false;
-
-  async function handleCommand(cmd) {
-    if (busy) { addStatic('[busy] wait...', termOut, true); return; }
-    const c = cmd.trim().toLowerCase();
-    busy = true;
-    try {
-      if (c === 'help') await typeToTerminal('commands: projects, skills, about, contact, clear', termOut);
-      else if (c === 'projects') await typeToTerminal('IUCN procurement system (13-container stack: FastAPI/React, Postgres, Redis, MinIO+Vault, Caddy, Prometheus/Grafana/Loki, solo, prod), Malawi crop forecasts (SARIMAX + FAO suitability model), WellsFlow logistics (Flask/PostgreSQL), AdventureWorks sales analytics (Power BI). Each solves an operational problem end to end.', termOut);
-      else if (c === 'skills') await typeToTerminal('FastAPI, React/TypeScript, PostgreSQL, Redis, MinIO, Vault, Docker, Caddy, Prometheus/Grafana/Loki, Python, SQL, Pandas, Power BI, SARIMAX, DPIA/ROPA data protection work.', termOut);
-      else if (c === 'about') await typeToTerminal('Software engineer, full stack and backend, with a data science foundation. Every project starts as a blank file. The process, the architecture, the debugging, the moment it works, that is the point.', termOut);
-      else if (c === 'contact') await typeToTerminal('Email: gmr.rading@gmail.com | GitHub: github.com/QazGeo', termOut);
-      else if (c === 'clear') { termOut.innerHTML = ''; addStatic('> cleared. type help.', termOut); }
-      else if (c !== '') await typeToTerminal(`unknown: "${cmd}". try help.`, termOut, true);
-    } finally { busy = false; }
-  }
-
-  async function bootSequence() {
-    const b1 = document.getElementById('bootLine1');
-    const b2 = document.getElementById('bootLine2');
-    const b3 = document.getElementById('bootLine3');
-    async function typeLine(el, text, delay) {
-      el.textContent = '';
-      for (let i = 0; i < text.length; i++) {
-        el.textContent += text[i];
-        await new Promise(r => setTimeout(r, delay));
-      }
-    }
-    await typeLine(b1, '> system initialised.', 28);
-    await new Promise(r => setTimeout(r, 180));
-    await typeLine(b2, '> george@console:~', 28);
-    await new Promise(r => setTimeout(r, 220));
-    await typeLine(b3, "> type 'help' to begin.", 28);
-  }
-
-  openBtn.onclick = () => {
-    modal.style.display = 'flex';
-    requestAnimationFrame(() => modal.classList.add('active'));
-    termInp.focus();
-    bootSequence();
-  };
-  closeBtn.onclick = () => {
-    modal.classList.remove('active');
-    setTimeout(() => modal.style.display = 'none', 300);
-  };
-  modal.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('active'); setTimeout(() => modal.style.display = 'none', 300); } });
-  termInp.addEventListener('keypress', async (e) => {
-    if (e.key === 'Enter') {
-      const raw = termInp.value;
-      if (!raw.trim()) return;
-      addStatic(`⤷ ${raw}`, termOut);
-      termInp.value = '';
-      await handleCommand(raw);
-    }
-  });
-  document.getElementById('linkedinLink')?.addEventListener('click', (e) => { e.preventDefault(); alert('linkedin.com/in/george-rading, add your profile link'); });
-
-  // Hamburger menu
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navLinks.classList.toggle('open');
-    if (hamburger.classList.contains('open')) {
-      nav.classList.add('scrolled');
-    } else if (window.scrollY <= 20) {
-      nav.classList.remove('scrolled');
-    }
-  });
-
-  // Close menu when a link is clicked
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navLinks.classList.remove('open');
-      if (window.scrollY <= 20) {
-        nav.classList.remove('scrolled');
-      }
+  if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll('.reveal').forEach(el => {
+      gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
     });
-  });
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+  }
 
+
+  (function(){
+    const c=document.getElementById('cam'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,2);
+    c.width=c.height=400*d; x.scale(d,d); x.lineCap=x.lineJoin='round';
+    let n=0,f=0;
+    const h1=v=>{const r=Math.sin(v*12.9898)*43758.5453;return r-Math.floor(r)-.5};
+    const j=a=>{++n;const moving=Math.floor(n/12)%11===f%11;return h1(n)*a+(moving&&!still?h1(n+f*7.31)*.7:0)};
+    function line(a,b,e,g,w=2){
+      for(let k=0;k<2;k++){x.lineWidth=k?.7:w;x.beginPath();x.moveTo(a+j(2),b+j(2));x.quadraticCurveTo((a+e)/2+j(3.5),(b+g)/2+j(3.5),e+j(2),g+j(2));x.stroke();}
+    }
+    const path=(q,w)=>q.slice(1).forEach((p,i)=>line(q[i][0],q[i][1],p[0],p[1],w));
+    const box=(a,b,w,h,t)=>path([[a,b],[a+w,b],[a+w,b+h],[a,b+h],[a,b]],t);
+    const ring=(a,b,r,w)=>path(Array.from({length:15},(_,i)=>[a+r*Math.cos(i/14*6.283),b+r*Math.sin(i/14*6.283)]),w);
+    const text=(t,a,b,s=11)=>{x.font=s+"px 'JetBrains Mono',monospace";x.textAlign='center';x.fillText(t,a,b)};
+    const code=['def selection():','  run_forecast_pipeline()','  ranked = rank_crops(s)','  return send_file(pdf)'];
+    const total=code.join('').length;
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* real 3D points, viewed from the front right and slightly above */
+    const P=(a,b,c)=>{const xr=a*.848+c*.53, zr=-a*.53+c*.848, h=b-90, y=h*.961+zr*.276, k=720/(720+zr*.961-h*.276);return [200-xr*k,200-y*k]};
+    const L=(a,b,w=2)=>{const q=P(...a),r=P(...b);line(q[0],q[1],r[0],r[1],w)};
+    const face=(pts,col='#fcf9ef',w=2)=>{const q=pts.map(v=>P(...v));x.beginPath();q.forEach((v,i)=>i?x.lineTo(...v):x.moveTo(...v));x.closePath();x.fillStyle=col;x.fill();x.fillStyle='#262420';path([...q,q[0]],w)};
+    /* upright rectangle facing front at depth z */
+    const wall=(a,b,w,h,z,t)=>face([[a,b,z],[a+w,b,z],[a+w,b+h,z],[a,b+h,z]],'#fcf9ef',t);
+    const block=(a,b,c,w,h,d,t=2)=>{const A=a+w,B=b+h,C=c+d;
+      face([[a,B,c],[A,B,c],[A,B,C],[a,B,C]],'#fcf9ef',t);
+      face([[A,b,c],[A,b,C],[A,B,C],[A,B,c]],'#ece6d3',t);
+      face([[a,b,c],[A,b,c],[A,B,c],[a,B,c]],'#f6f1e3',t)};
+    const ring3=(a,b,c,r)=>path(Array.from({length:13},(_,i)=>P(a+r*Math.cos(i/12*6.283),b,c+r*Math.sin(i/12*6.283))),1.5);
+    let seen=true,last=-100;
+    new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(c);
+    function draw(ms){
+      if(!still&&(!seen||ms-last<50)){requestAnimationFrame(draw);return}
+      last=ms;
+      const time=still?0:ms/1000;
+      f=still?0:Math.floor(time/1.8); n=0;
+      x.clearRect(0,0,400,400); x.strokeStyle=x.fillStyle='#262420';
+      /* room shell, floorboards and rug */
+      L([-160,0,50],[170,0,50],1.3);L([-160,0,50],[-160,240,50],1.3);L([-160,0,50],[-160,0,-110],1.3);L([-160,240,50],[170,240,50],1);L([-160,240,50],[-160,240,-60],1);
+      [-115,-60,-5,50,105,160].forEach(v=>L([v,0,50],[v,0,-110],.6));
+      face([[-110,0,-105],[95,0,-105],[95,0,10],[-110,0,10]],'#efe8d4',1.5);face([[-98,0,-94],[83,0,-94],[83,0,-1],[-98,0,-1]],'#efe8d4',.8);
+      /* clock, poster on the side wall, bookshelf */
+      path(Array.from({length:15},(_,i)=>P(30+17*Math.cos(i/14*6.283),212+17*Math.sin(i/14*6.283),50)),1.8);
+      const [hh,mm]=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Nairobi'}).split(':').map(Number);
+      const at=(turn,r)=>[30-r*Math.sin(turn*6.283),212+r*Math.cos(turn*6.283),50];
+      [0,.25,.5,.75].forEach(v=>L(at(v,13),at(v,16),1));
+      L([30,212,50],at((hh%12+mm/60)/12,8),3);L([30,212,50],at(mm/60,13),1.5);
+      block(112,0,30,52,168,20);
+      [8,48,88,128].forEach((y,r)=>{L([114,y,30],[162,y,30]);[0,1,2,3,4].forEach(i=>{if((i+r)%5<4)wall(117+i*9,y,6,20+((i*7+r*5)%11),29,1)})});
+      /* window and picture frames on the back wall */
+      wall(-108,108,88,84,50,2.6);wall(-102,114,76,72,49,1.2);L([-64,114,49],[-64,186,49]);L([-102,150,49],[-26,150,49]);
+      block(-114,103,42,100,5,8);L([-118,200,46],[-10,200,46],2.4);
+      [[-116,1],[-12,-1]].forEach(([c0,d])=>{[0,5,10].forEach(o=>path([P(c0+o*d,199,44),P(c0+o*d*1.6,150,44),P(c0+o*d*.6,112,44)],1.2))});L([-98,122,49],[-84,138,49],1.3);L([-84,138,49],[-70,124,49],1.3);
+      wall(8,128,34,44,50);wall(13,133,24,34,49,1);L([15,140,48],[24,154,48],1.2);L([24,154,48],[35,142,48],1.2);
+      wall(58,138,50,34,50);wall(63,143,40,24,49,1);[9,16,12,20].forEach((h,i)=>L([68+i*9,143,48],[68+i*9,143+h,48],3));
+      /* desk: far legs, near legs, then the top */
+      [[-96,24],[90,24],[-96,-32],[90,-32]].forEach(([a,c])=>block(a,0,c,6,70,6,1.5));
+      face([[108,0,-44],[146,0,-44],[146,0,4],[108,0,4]],'#ddd5bd',.8);
+      block(112,0,-38,24,54,36);[42,35].forEach(y=>L([116,y,-38],[132,y,-38],1));ring3(124,54,-20,3);
+      path([P(124,8,-2),P(110,1,18),P(92,1,26),P(92,70,30)],1.2);
+      block(-102,70,-36,204,7,72,2.4);
+      /* laptop screen with code, then its keyboard */
+      face([[-36,78,14],[44,78,14],[44,130,27],[-36,130,27]],'#fcf9ef',2.4);
+      const tl=P(39,126,26),tr=P(-31,126,26),bl=P(39,83,15);
+      x.save();x.transform((tr[0]-tl[0])/130,(tr[1]-tl[1])/130,(bl[0]-tl[0])/88,(bl[1]-tl[1])/88,tl[0],tl[1]);
+      let left=still?total:Math.floor((time*5)%(total+15)),cx=4,cy=12;
+      x.font="7.5px 'JetBrains Mono',monospace";x.textAlign='left';
+      for(let i=0;i<code.length;i++){
+        const part=code[i].slice(0,Math.max(0,left));cy=12+i*14;x.fillText(part,4,cy,118);cx=4+Math.min(118,x.measureText(part).width);
+        if(left<=code[i].length)break;
+        left-=code[i].length;
+      }
+      if(still||Math.floor(time*2)%2===0){x.fillStyle='#b23b2e';x.fillRect(cx+2,cy-8,5,10);x.fillStyle='#262420'}
+      x.restore();
+      face([[-36,78,14],[44,78,14],[44,78,-24],[-36,78,-24]]);
+      [6,-2,-10].forEach(c=>L([-29,78,c],[37,78,c],1));
+      /* mug */
+      ring3(70,77,-6,9);ring3(70,94,-6,9);L([61,77,-6],[61,94,-6]);L([79,77,-6],[79,94,-6]);L([79,90,-6],[87,86,-6],1.5);L([87,86,-6],[79,81,-6],1.5);
+      /* desk lamp, notebook */
+      ring3(-80,78,6,11);path([P(-80,78,6),P(-90,112,8),P(-70,132,4)],2);
+      face([[-78,138,4],[-62,128,4],[-50,108,4],[-80,112,4]]);[-74,-64,-55].forEach(v=>L([v,104,2],[v+4,90,0],.8));
+      block(48,77,-30,28,5,20,1.2);L([44,79,-34],[62,79,-34],1.5);
+      /* floor plant */
+      block(-148,0,-12,26,30,26);
+      [[-22,70],[-10,92],[4,100],[16,82],[26,60]].forEach(([dx,dy])=>{const a=P(-135,30,0),b=P(-135+dx*.4,30+dy*.7,0),c=P(-135+dx,30+dy,0),e=P(-135+dx*.9,30+dy*.6,0);path([a,b,c,e,a],1.2)});
+      /* chair, nearest to the viewer */
+      [[-92,-50],[-52,-50],[-92,-90],[-52,-90]].forEach(([a,c])=>block(a,0,c,4,42,4,1.5));
+      block(-94,42,-92,48,6,48);
+      block(-92,48,-91,4,28,4,1.5);block(-52,48,-91,4,28,4,1.5);block(-94,70,-92,48,36,5,2.4);
+      if(!still)requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  const burger=document.getElementById('burger');
+  const menu=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+  burger.onclick=()=>menu(!nav.classList.contains('open'));
+  document.querySelectorAll('#menu a, .nav-mark').forEach(a=>a.addEventListener('click',()=>menu(false)));
+
+  const term=document.getElementById('term'),termBtn=document.getElementById('termBtn');
+  const openTerm=o=>{term.hidden=!o;termBtn.setAttribute('aria-expanded',o);(o?document.getElementById('cmd'):termBtn).focus()};
+  termBtn.onclick=()=>openTerm(term.hidden);
+  document.getElementById('termClose').onclick=()=>openTerm(false);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!term.hidden)openTerm(false)});
+
+  const out=document.getElementById('out'),cmd=document.getElementById('cmd');
+  const replies={help:'whoami  experience  projects  stack  contact  clear',whoami:'George M. Rading, software engineer and data analyst, Nairobi.',experience:'IUCN ESARO: procurement system, flight booking system',projects:'malawi-forecasts, wellsflow, adventureworks',stack:'python, fastapi, postgresql, react, typescript, docker, linux',contact:'gmr.rading@gmail.com | github.com/QazGeo'};
+  cmd.addEventListener('keydown',e=>{
+    if(e.key!=='Enter')return;
+    const v=cmd.value.trim().toLowerCase();cmd.value='';
+    if(!v)return;
+    if(v==='clear'){out.textContent='';return}
+    out.textContent+='\n$ '+v+'\n'+(Object.hasOwn(replies,v)?replies[v]:'command not found, try help');
+    out.scrollTop=out.scrollHeight;
+  });
 </script>
 </body>
 </html>
