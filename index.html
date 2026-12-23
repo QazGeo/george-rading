@@ -201,6 +201,12 @@
   .story p{font-size:15px;color:var(--ink-soft)}
   @media (max-width:980px){.story{grid-template-columns:1fr 1fr 1fr}.story header{grid-column:1/-1}}
   @media (max-width:700px){.story{grid-template-columns:1fr}}
+  #cmd{font-size:16px}
+  #out{overflow-wrap:anywhere}
+  @media (max-width:760px){
+    .term{left:12px;right:12px;width:auto;bottom:auto;top:calc(72px + env(safe-area-inset-top,0px))}
+    #out{height:min(170px,26vh)}
+  }
 </style>
 </head>
 <body>
@@ -511,7 +517,7 @@
   document.querySelectorAll('#menu a, .nav-mark').forEach(a=>a.addEventListener('click',()=>menu(false)));
 
   const term=document.getElementById('term'),termBtn=document.getElementById('termBtn');
-  const openTerm=o=>{term.hidden=!o;termBtn.setAttribute('aria-expanded',o);(o?document.getElementById('cmd'):termBtn).focus()};
+  const openTerm=o=>{term.hidden=!o;termBtn.setAttribute('aria-expanded',o);if(!o)termBtn.focus();else if(matchMedia('(hover:hover)').matches)document.getElementById('cmd').focus()};
   termBtn.onclick=()=>openTerm(term.hidden);
   document.getElementById('termClose').onclick=()=>openTerm(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!term.hidden)openTerm(false)});
